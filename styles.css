@@ -1,0 +1,527 @@
+:root {
+  --primary-orange: #FF5E00; /* اللون البرتقالي من الصورة */
+  --bg-dark: #000000;
+  --text-white: #ffffff;
+  --gray-text: #b3b3b3;
+}
+
+body {
+  /* margin: 0; */
+  font-family: 'Poppins', sans-serif; /* يفضل استخدام Poppins */
+  background-color: var(--bg-dark);
+}
+
+.main-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.8); /* خلفية شبه شفافة */
+  backdrop-filter: blur(5px); /* تأثير الضبابية خلف الهيدر */
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Logo Section */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffb300;
+}
+.logo-img {
+  width: 120px; /* تم تكبير الحجم من 80px إلى 120px */
+    height: auto;
+    display: block;
+    /* تحريك اللوجو لليسار ليخرج قليلاً من جهة الشاشة */
+    margin-left: -20px; 
+    position: relative; /* لضمان استجابة الإزاحة بشكل صحيح */
+    z-index: 10;
+}
+
+/* Navigation */
+.nav-menu ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  margin: 0;
+}
+
+.nav-menu ul li a {
+  text-decoration: none;
+  color: var(--text-white);
+  font-weight: 600;
+  font-size: 15px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.nav-menu ul li a.active {
+  color: var(--text-white);
+}
+
+/* المثلث الصغير تحت كلمة Home */
+.nav-menu ul li a.active::after {
+  content: '▲';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--primary-orange);
+  font-size: 10px;
+}
+
+/* Help Button */
+.help-btn {
+  background: var(--primary-orange);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(255, 94, 0, 0.3);
+}
+
+.help-btn .icon-bike img {
+    width: 35px; /* تصغير أو تكبير حجم الدراجة */
+    height: auto;
+    /* لتغيير لون الصورة إلى الأسود كما في التصميم الأصلي */
+    filter: brightness(0); 
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* Icons Style */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-group {
+  display: flex;
+  gap: 15px;
+}
+
+.icon-item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.icon-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--primary-orange);
+  color: white;
+  font-size: 10px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 5px 30px;
+  background: #222;
+}
+
+.login-btn {
+  background: #ffb300;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 20px;
+  color: #222;
+  cursor: pointer;
+}
+
+.logo span {
+  color: #fff;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+nav ul li a:hover {
+  color: #ffb300;
+}
+
+.order-btn {
+  background: #ffb300;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  color: #222;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero-section {
+    padding-top: 120px;
+    padding-bottom: 80px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: linear-gradient(to right, 
+        #0a0a0a 50%,            
+        rgba(10, 10, 10, 0.8) 65%,  
+        transparent 85%),       
+        url('image/mountain-100x100.png'); 
+    background-size: cover;       
+    background-position: right center; 
+    background-repeat: no-repeat;
+}
+
+.hero-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    width: 100%;
+}
+
+/* تنسيق النصوص */
+.hero-text-content {
+    position: relative;
+    z-index: 10;
+    flex: 1; /* تعطي مساحة للنص ليتمدد */
+    visibility: visible;
+    opacity: 1;
+}
+
+.hero-text-content h1 {
+    padding:20px 0 ;
+    font-size: 38px; 
+    font-weight: 800;
+    line-height: 1.2;
+
+    margin-bottom: 15px;
+    max-width: 600px; /* زدنا العرض قليلاً */
+    color: #ffffff;   /* تأكد من أن اللون أبيض وليس شفافاً */
+    display: block;   /* لضمان أنه يتعامل كعنصر كتلة */
+    position: relative; 
+    z-index: 10;      /* لضمان ظهوره فوق الخلفية المنقسمة */
+    text-align: left; /* التأكد من المحاذاة لليسار */
+}       
+
+.hero-text-content h1 span {
+    color: #FF5E00; /* اللون البرتقالي */
+}
+
+.hero-description {
+    color: #888;
+    max-width: 450px;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.hero-price {
+    padding: 20px 0 ;
+    font-size: 38px; 
+    font-weight: 800;
+    line-height: 1.2;
+
+    margin-bottom: 15px;
+    max-width: 600px; /* زدنا العرض قليلاً */
+    color: #ffffff;   /* تأكد من أن اللون أبيض وليس شفافاً */
+    display: block;   /* لضمان أنه يتعامل كعنصر كتلة */
+    position: relative; 
+    z-index: 10;      /* لضمان ظهوره فوق الخلفية المنقسمة */
+    text-align: left; 
+}
+
+/* الأزرار */
+.btn-primary {
+    background: #FF5E00;
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-note {
+    color: #555;
+    margin-left: 20px;
+    font-size: 0.9rem;
+}
+
+/* الجزء الأيمن وصورة الدراجة */
+.hero-image-container {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-bike-img {
+    width: 120%; /* تكبير الصورة قليلاً لتبرز */
+    z-index: 3;
+    position: relative;
+}
+
+/* الخلفية الدائرية الرمادية
+.circle-bg {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    right: -100px;
+    z-index: 1;
+} */
+
+/* نقاط المعلومات العائمة (Tags) */
+.info-tag {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    z-index: 4;
+}
+
+.seat-tag { top: 30%; right: 40%; }
+.quality-tag { bottom: 30%; right: 5%; }
+
+/* تنسيق سكشن الـ Revolution */
+/* --- 1. Revolution Styles --- */
+.revolution-section {
+    background: #000;
+    padding: 100px 5%;
+    overflow: hidden;
+}
+.rev-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+.rev-img { flex: 1; }
+.rev-img img { width: 130%; transform: translateX(-100px); }
+.rev-text { flex: 1; color: #fff; }
+.rev-text h2 { font-size: 38px; font-weight: 800; margin-bottom: 20px; }
+.rev-text h2 span { color: #FF5E00; }
+.rev-features { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
+.feat-dot { 
+    border: 1px solid #FF5E00; 
+    border-radius: 50%; 
+    padding: 2px 6px; 
+    color: #FF5E00; 
+    margin-right: 8px; 
+    font-size: 12px;
+}
+
+/* --- 2. Orange Banner --- */
+.cta-promo { background: #000; padding: 50px 5%; }
+.orange-banner {
+    background: #FF5E00;
+    border-radius: 80px; /* انحناء كبير كما في الصورة */
+    padding: 80px 40px;
+    text-align: center;
+    color: #fff;
+}
+.orange-banner h2 { font-size: 50px; font-weight: 900; margin-bottom: 10px; }
+.black-btn {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+/* --- 3. Bestsellers & Products --- */
+.bestsellers-section { background: #000; padding: 100px 5%; }
+.bestseller-header { position: relative; text-align: center; margin-bottom: 60px; }
+.outline-bg-text {
+    font-size: 78px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px #222;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    z-index: 1;
+}
+.bestseller-title { position: relative; z-index: 2; color: #fff; font-size: 50px;
+transform: translateY(30px);}
+.bestseller-title span { color: #FF5E00; }
+
+/* Product Cards Grid */
+/* حاوية الشبكة الرئيسية */
+.product-grid {
+    display: grid;
+    /* تحديد 3 أعمدة متساوية ثابتة */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 10px; /* مسافة بين العناصر */
+    max-width: 1300px;
+    margin: auto;
+    padding: 60px ;
+    background-color: #000;
+}
+
+/* بطاقة المنتج */
+.product-card {
+    background: #111;
+    padding: 20px;
+    border-radius: 20px;
+    border-top-right-radius: 90px; 
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    
+    /* التعديل الجديد: تصغير عرض الكارت */
+    width: 70%; /* تقليل العرض من جهة اليمين */
+    position: relative;
+    /* السماح للمحتويات (مثل صندوق الصورة) بالبروز للخارج */
+    overflow: visible; 
+    margin-bottom: 20px;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    background: #161616;
+}
+
+/* صندوق الصورة */
+.product-img-box {
+    /* background-color: #1a1a1a; */
+    border-radius: 20px;
+    border-top-right-radius: 80px;
+    padding: 40px 10px;
+    margin-bottom: 20px;
+    position: relative;
+    
+    /* التعديل الجديد: جعل العرض أكبر من الكارت ليبرز جهة اليمين */
+    width: 115%; 
+    z-index: 5; /* لضمان ظهوره فوق أي عناصر أخرى */
+}
+/* شريط Hot Sale كما في الصورة */
+.hot-sale-bar {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    font-size: 11px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0.9;
+}
+
+/* التسميات (Badges) */
+.badge {
+    position: absolute;
+    left: 15px;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: bold;
+    border-bottom-right-radius: 2px; /* شكل "الدمعة" */
+}
+
+.badge.sale { top: 15px; background: #FF5E00; color: #fff; }
+.badge.discount { top: 48px; background: #FF5E00; color: #fff; }
+
+/* معلومات المنتج */
+.product-info h4 { color: #fff; font-size: 18px; margin: 10px 0 5px; }
+.product-info p { color: #555; font-size: 13px; margin-bottom: 20px; }
+
+/* الأسعار والأزرار */
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.price-group { display: flex; gap: 8px; align-items: center; }
+.price-old { color: #FF5E00; text-decoration: line-through; font-size: 13px; opacity: 0.5; }
+.price-new { color: #FF5E00; font-weight: 800; font-size: 18px; }
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 60px; /* زيادة الفجوة لتعويض بروز الصور */
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    background-color: #000;
+}
+/* زر الإضافة للسلة */
+.add-to-cart {
+    background: #1c1c1c;
+    color: #555;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart:hover {
+    background: #FF5E00;
+    color: #fff;
+}
+
+/* التجاوب مع الشاشات (Responsive) */
+@media (max-width: 992px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); } /* عمودين للأيباد */
+}
+
+@media (max-width: 600px) {
+    .product-grid { grid-template-columns: 1fr; } /* عمود واحد للموبايل */
+}
